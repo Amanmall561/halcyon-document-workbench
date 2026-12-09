@@ -1,0 +1,14 @@
+{
+  "name": "multi-document-intelligence-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Halcyon Desk — Multi-Document Intelligence Workbench with two-phase provenance-preserving analysis",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "seed:docs": "npm --prefix server run seed:docs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix server run build && npm --prefix client run build"
+  }
+}
