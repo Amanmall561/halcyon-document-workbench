@@ -289,9 +289,13 @@ export function extractFactsForDocument(parsedDoc: ParsedDocumentResult): Extrac
         } else {
           const dashMatch = cleanedLine.match(/^([A-Za-z][A-Za-z0-9\s/&()-]{1,40})\s+-\s+(.+)$/);
           if (dashMatch) {
-            rawField = dashMatch[1].trim();
-            rawValue = dashMatch[2].trim();
-            confidence = 'medium';
+            const candidateKey = dashMatch[1].trim();
+            const isAllCapsHeading = candidateKey === candidateKey.toUpperCase() && /[A-Z]/.test(candidateKey);
+            if (!isAllCapsHeading) {
+              rawField = candidateKey;
+              rawValue = dashMatch[2].trim();
+              confidence = 'medium';
+            }
           }
         }
       }
